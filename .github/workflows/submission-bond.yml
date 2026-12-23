@@ -27,6 +27,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # No actions/checkout step: the Action reads everything through the API.
-      - uses: Milliebanned/submission-bond/action@f9b6f2c590bdea9e2e256f2ea58e54208613b2e4
+      - uses: Milliebanned/submission-bond/action@88c0e83faacc09901888bd72fdb2f1e2867a09d8
         with:
           dry-run: 'false'        # set 'true' first to see what it would do in the log
