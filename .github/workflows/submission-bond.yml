@@ -27,6 +27,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # No actions/checkout step: the Action reads everything through the API.
-      - uses: Milliebanned/arrabon/action@62ea22cefde228b1ce9c8d044478219c4b14658d
+      - uses: Milliebanned/arrabon/action@6a30bed153c71fded9303862563c32a409cc0561
         with:
           dry-run: 'false'        # set 'true' first to see what it would do in the log
