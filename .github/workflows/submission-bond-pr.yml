@@ -24,4 +24,4 @@ jobs:
   bond:
     runs-on: ubuntu-latest
     steps:
-      - uses: Milliebanned/submission-bond/action@88c0e83faacc09901888bd72fdb2f1e2867a09d8
+      - uses: Milliebanned/submission-bond/action@2c7b431fa0f7eaf3efb1f8d0b54d1c68c60e676a
