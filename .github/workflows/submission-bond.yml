@@ -1,5 +1,5 @@
 # Copy to .github/workflows/submission-bond.yml
-name: Submission Bond
+name: Arrabon
 
 on:
   issues:
@@ -14,7 +14,7 @@ on:
   # Instant pull request checks are a separate file: submission-bond-pr.yml.
 
 permissions:
-  contents: read                  # read .github/submission-bond.json from the default branch
+  contents: read                  # read .github/arrabon.json from the default branch
   issues: write                   # labels, comments, closing and reopening issues
   pull-requests: write            # the same for pull requests
 
@@ -27,6 +27,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # No actions/checkout step: the Action reads everything through the API.
-      - uses: Milliebanned/submission-bond/action@2c7b431fa0f7eaf3efb1f8d0b54d1c68c60e676a
+      - uses: Milliebanned/arrabon/action@7ec54eb08854f5a2bfa41c0c4d18676ba50cfea9
         with:
           dry-run: 'false'        # set 'true' first to see what it would do in the log

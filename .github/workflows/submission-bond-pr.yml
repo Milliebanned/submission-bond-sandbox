@@ -5,14 +5,14 @@
 # see "Pull requests" in the README.
 #
 # This file must stay safe: never check out or run the pull request's code here, and never add other triggers or steps.
-name: Submission Bond (pull requests)
+name: Arrabon (pull requests)
 
 on:
   pull_request_target:
     types: [opened, edited, reopened]   # not synchronize: a new push does not change the deposit
 
 permissions:
-  contents: read                  # read .github/submission-bond.json from the default branch
+  contents: read                  # read .github/arrabon.json from the default branch
   issues: write                   # create the bond labels; see the author's other items
   pull-requests: write            # label, comment on, close and reopen the pull request
 
@@ -24,4 +24,4 @@ jobs:
   bond:
     runs-on: ubuntu-latest
     steps:
-      - uses: Milliebanned/submission-bond/action@2c7b431fa0f7eaf3efb1f8d0b54d1c68c60e676a
+      - uses: Milliebanned/arrabon/action@7ec54eb08854f5a2bfa41c0c4d18676ba50cfea9
