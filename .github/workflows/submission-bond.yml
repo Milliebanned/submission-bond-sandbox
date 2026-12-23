@@ -4,13 +4,17 @@ name: Submission Bond
 on:
   issues:
     types: [opened, edited, reopened]
+  issue_comment:
+    types: [created]              # a comment on an issue or pull request checks that one right away
+  push:
+    branches: [main]              # your default branch: every merge also checks everything
   schedule:
-    - cron: '*/15 * * * *'        # checks new and edited pull requests, follows bonds, closes unbonded items
+    - cron: '*/15 * * * *'        # checks everything; GitHub often runs this hours apart, hence the two triggers above
   workflow_dispatch:
   # Optional: instant pull request checks. Without this, PRs are picked up by the schedule above.
   # Since 2 December 2026 GitHub blocks pull_request_target in public repositories by default: runs end in
   # "startup_failure" until you allow it in Settings > Actions > Policies. That policy is an allowlist, so limit it to
-  # this file and allow all of: issues, schedule, workflow_dispatch, pull_request_target.
+  # this file and allow all of: issues, issue_comment, push, schedule, workflow_dispatch, pull_request_target.
   # https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target
   # Never add a checkout of the pull request's code to this workflow.
   # pull_request_target:
@@ -30,6 +34,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # No actions/checkout step: the Action reads everything through the API.
-      - uses: Milliebanned/submission-bond/action@3b3155336e364c05be37534cba9e733d691d1d36
+      - uses: Milliebanned/submission-bond/action@59c009726b0a7c472062337e0b55d48eac291b73
         with:
           dry-run: 'false'        # set 'true' first to see what it would do in the log
