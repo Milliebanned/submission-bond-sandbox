@@ -10,5 +10,6 @@
   "trustedAssociations": [],
   "trustMergedElsewhere": false,
   "graceHours": 24,
+  "repeatMultiplier": 1,
   "helpUrl": "https://milliebanned.github.io/arrabon/app/"
 }
